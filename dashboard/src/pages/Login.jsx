@@ -43,7 +43,7 @@ export default function Login() {
 
     if (result.success) {
       toast.success('Welcome back!');
-      navigate('/');
+      navigate('/dashboard');
     } else {
       setError(result.error);
       toast.error(result.error || 'Login failed');
@@ -86,7 +86,7 @@ export default function Login() {
               <label className="block text-sm font-medium text-muted mb-2">Email</label>
               <div className="relative">
                 <Mail size={18} className="absolute left-3 top-1/2 -translate-y-1/2 text-muted" />
-                <input type="email" value={email} onChange={(e) => { setEmail(e.target.value); setFieldErrors(f => ({...f, email: ''})); }}
+                <input type="email" value={email} onChange={(e) => { setEmail(e.target.value); setFieldErrors(f => ({ ...f, email: '' })); }}
                   placeholder="you@example.com" className={`input-field pl-10 ${fieldErrors.email ? '!border-danger/50' : ''}`} required />
               </div>
               {fieldErrors.email && <p className="text-xs text-danger mt-1">{fieldErrors.email}</p>}
@@ -97,7 +97,7 @@ export default function Login() {
               <div className="relative">
                 <Lock size={18} className="absolute left-3 top-1/2 -translate-y-1/2 text-muted" />
                 <input type={showPassword ? 'text' : 'password'} value={password}
-                  onChange={(e) => { setPassword(e.target.value); setFieldErrors(f => ({...f, password: ''})); }}
+                  onChange={(e) => { setPassword(e.target.value); setFieldErrors(f => ({ ...f, password: '' })); }}
                   placeholder="••••••••" className={`input-field pl-10 pr-10 ${fieldErrors.password ? '!border-danger/50' : ''}`} required />
                 <button type="button" onClick={() => setShowPassword(!showPassword)}
                   className="absolute right-3 top-1/2 -translate-y-1/2 text-muted hover:text-white transition-colors">
