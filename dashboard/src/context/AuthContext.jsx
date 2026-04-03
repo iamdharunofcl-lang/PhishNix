@@ -37,6 +37,7 @@ export function AuthProvider({ children }) {
   const login = useCallback(async (email, password) => {
     try {
       const response = await api.post('/auth/login', { email, password });
+      console.log('Login response:', response.data);
       const { user: userData, access_token } = response.data;
 
       setUser(userData);
