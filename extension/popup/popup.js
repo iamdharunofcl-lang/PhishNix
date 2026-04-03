@@ -72,7 +72,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       if (response) {
         updateProtectionStatus(response.enabled);
       }
-    } catch {}
+    } catch { }
   });
 
   // ── Manual Scan ───────────────────────────────────────
@@ -101,10 +101,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   // ── Open Dashboard ────────────────────────────────────
   dashboardBtn.addEventListener('click', async () => {
-    const config = await chrome.storage.local.get('phishnix_config');
-    const apiUrl = config?.phishnix_config?.apiUrl || 'http://localhost:5000';
-    const dashboardUrl = apiUrl.replace(':5000', ':5173');
-    chrome.tabs.create({ url: dashboardUrl });
+    chrome.tabs.create({ url: 'https://phishnix-dashboard.onrender.com' });
   });
 
   // ── Open Settings ─────────────────────────────────────
@@ -169,7 +166,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       // Refresh stats
       chrome.runtime.sendMessage({ type: 'GET_STATUS' }).then(res => {
         if (res) updateStats(res.stats);
-      }).catch(() => {});
+      }).catch(() => { });
     }
   });
 });
