@@ -8,7 +8,7 @@
 
 // ── Configuration ─────────────────────────────────────────
 const DEFAULT_CONFIG = {
-  apiUrl: 'http://localhost:5000',
+  apiUrl: 'https://phishnix-qi4t.onrender.com',
   enabled: true,
   protectionLevel: 'medium',
   autoBlock: true,
