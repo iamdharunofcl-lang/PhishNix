@@ -40,10 +40,10 @@ export function AuthProvider({ children }) {
       console.log('Login response:', response.data);
       const { user: userData, access_token } = response.data;
 
-      setUser(userData);
-      setToken(access_token);
       localStorage.setItem('phishnix_token', access_token);
       localStorage.setItem('phishnix_user', JSON.stringify(userData));
+      setToken(access_token);
+      setUser(userData);
 
       return { success: true, user: userData };
     } catch (error) {
