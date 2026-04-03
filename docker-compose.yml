@@ -1,0 +1,107 @@
+# ============================================================
+# PhishNix - Docker Compose (Full Stack)
+# ============================================================
+# Runs MongoDB, Flask Backend, and React Dashboard together.
+#
+# Usage:
+#   docker-compose up --build        # Build and start all services
+#   docker-compose up -d             # Start in background
+#   docker-compose down              # Stop all services
+#   docker-compose logs -f backend   # Follow backend logs
+# ============================================================
+
+
+
+services:
+  # ── MongoDB Database ────────────────────────────────────────
+  mongodb:
+    image: mongo:7.0
+    container_name: phishnix-mongodb
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodb_data:/data/db
+      - mongodb_config:/data/configdb
+    environment:
+      MONGO_INITDB_DATABASE: phishnix
+    networks:
+      - phishnix-network
+    healthcheck:
+      test: echo 'db.runCommand("ping").ok' | mongosh --quiet
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+  # ── Flask Backend API ───────────────────────────────────────
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: phishnix-backend
+    restart: unless-stopped
+    mem_limit: 2g
+    memswap_limit: 2g
+    ports:
+      - "5000:5000"
+    environment:
+      - FLASK_APP=run.py
+      - FLASK_ENV=production
+      - MONGO_URI=mongodb://mongodb:27017/phishnix
+      - MONGO_DB_NAME=phishnix
+      - JWT_SECRET_KEY=${JWT_SECRET_KEY:-phishnix-jwt-secret-change-in-production}
+      - SECRET_KEY=${SECRET_KEY:-phishnix-secret-change-in-production}
+      - JWT_ACCESS_TOKEN_EXPIRES=86400
+      - CORS_ORIGINS=http://localhost:5173,http://localhost:3000
+      - MODEL_PATH=ml_models/phishing_model.pkl
+      - HOST=0.0.0.0
+      - PORT=5000
+      - WORKERS=2
+    volumes:
+      - backend_models:/app/ml_models
+      - backend_logs:/app/logs
+    depends_on:
+      mongodb:
+        condition: service_healthy
+    networks:
+      - phishnix-network
+    healthcheck:
+      test: curl -f http://localhost:5000/api/health || exit 1
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+
+  # ── React Dashboard ─────────────────────────────────────────
+  dashboard:
+    build:
+      context: ./dashboard
+      dockerfile: Dockerfile
+    container_name: phishnix-dashboard
+    restart: unless-stopped
+    ports:
+      - "5173:5173"
+    environment:
+      - VITE_API_URL=http://localhost:5000
+    depends_on:
+      - backend
+    networks:
+      - phishnix-network
+
+# ── Volumes ─────────────────────────────────────────────────
+volumes:
+  mongodb_data:
+    driver: local
+  mongodb_config:
+    driver: local
+  backend_models:
+    driver: local
+  backend_logs:
+    driver: local
+
+# ── Networks ────────────────────────────────────────────────
+networks:
+  phishnix-network:
+    driver: bridge
+    name: phishnix-network

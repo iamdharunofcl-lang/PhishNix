@@ -1,0 +1,3 @@
+# ML Model Artifacts
+# This directory stores trained model files (phishing_model.joblib, scaler.joblib)
+# Run: python -m app.ml.train_model to generate these files

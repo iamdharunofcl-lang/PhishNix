@@ -1,0 +1,38 @@
+/* ============================================================
+   PhishNix Extension - Content Script Styles
+   ============================================================ */
+
+.phishnix-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  font-size: 10px;
+  font-weight: bold;
+  margin-left: 4px;
+  vertical-align: middle;
+  cursor: help;
+  z-index: 999999;
+  line-height: 1;
+  font-family: system-ui, sans-serif;
+}
+
+.phishnix-badge-danger {
+  background: rgba(255, 61, 113, 0.9);
+  color: white;
+  box-shadow: 0 0 6px rgba(255, 61, 113, 0.5);
+  animation: phishnixPulse 1.5s ease-in-out infinite;
+}
+
+.phishnix-badge-warning {
+  background: rgba(255, 170, 0, 0.9);
+  color: white;
+  box-shadow: 0 0 4px rgba(255, 170, 0, 0.3);
+}
+
+@keyframes phishnixPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.15); }
+}

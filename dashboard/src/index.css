@@ -1,0 +1,252 @@
+/* ── Google Font Import ──────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   PhishNix Dashboard - Global Styles
+   ============================================================ */
+
+/* ── Root Variables ──────────────────────────────────────── */
+:root {
+  --color-primary: #6C63FF;
+  --color-primary-light: #8B83FF;
+  --color-primary-dark: #5A52D5;
+  --color-bg: #0F0F1A;
+  --color-surface: #1A1A2E;
+  --color-surface-light: #252540;
+  --color-success: #00D68F;
+  --color-warning: #FFAA00;
+  --color-danger: #FF3D71;
+  --color-text: #FFFFFF;
+  --color-muted: #8F9BB3;
+  --glass-bg: rgba(26, 26, 46, 0.6);
+  --glass-border: rgba(108, 99, 255, 0.15);
+  --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+/* ── Base Styles ─────────────────────────────────────────── */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', 'Poppins', system-ui, -apple-system, sans-serif;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+/* ── Custom Scrollbar ────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-surface-light);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-primary);
+}
+
+/* ── Glassmorphism Utility Classes ───────────────────────── */
+@layer components {
+  .glass {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+    box-shadow: var(--glass-shadow);
+  }
+
+  .glass-light {
+    background: rgba(37, 37, 64, 0.5);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(108, 99, 255, 0.1);
+    border-radius: 12px;
+  }
+
+  .glass-card {
+    background: linear-gradient(135deg, rgba(26, 26, 46, 0.8), rgba(37, 37, 64, 0.4));
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(108, 99, 255, 0.15);
+    border-radius: 16px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    transition: all 0.3s ease;
+  }
+
+  .glass-card:hover {
+    border-color: rgba(108, 99, 255, 0.3);
+    box-shadow: 0 8px 32px rgba(108, 99, 255, 0.1);
+    transform: translateY(-2px);
+  }
+
+  /* ── Button Variants ─────────────────────────────────── */
+  .btn-primary {
+    @apply bg-primary hover:bg-primary-dark text-white font-medium py-2.5 px-6 rounded-xl
+    transition-all duration-300 ease-out
+    shadow-lg shadow-primary/20 hover:shadow-primary/40
+    active:scale-95;
+  }
+
+  .btn-secondary {
+    @apply bg-surface-light hover:bg-surface text-white font-medium py-2.5 px-6 rounded-xl
+    border border-white/10 hover:border-primary/30
+    transition-all duration-300 ease-out
+    active:scale-95;
+  }
+
+  .btn-danger {
+    @apply bg-danger hover:bg-danger-dark text-white font-medium py-2.5 px-6 rounded-xl
+    transition-all duration-300 ease-out
+    shadow-lg shadow-danger/20 hover:shadow-danger/40
+    active:scale-95;
+  }
+
+  .btn-success {
+    @apply bg-success hover:bg-success-dark text-white font-medium py-2.5 px-6 rounded-xl
+    transition-all duration-300 ease-out
+    active:scale-95;
+  }
+
+  /* ── Input Styles ────────────────────────────────────── */
+  .input-field {
+    @apply w-full bg-surface border border-white/10 text-white placeholder-muted
+    rounded-xl px-4 py-3 outline-none
+    focus:border-primary focus:ring-2 focus:ring-primary/20
+    transition-all duration-300;
+  }
+
+  .input-field-sm {
+    @apply w-full bg-surface border border-white/10 text-white placeholder-muted
+    rounded-lg px-3 py-2 text-sm outline-none
+    focus:border-primary focus:ring-2 focus:ring-primary/20
+    transition-all duration-300;
+  }
+
+  /* ── Status Badges ───────────────────────────────────── */
+  .badge-safe {
+    @apply inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-semibold
+    bg-success/15 text-success border border-success/20;
+  }
+
+  .badge-warning {
+    @apply inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-semibold
+    bg-warning/15 text-warning border border-warning/20;
+  }
+
+  .badge-danger {
+    @apply inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-semibold
+    bg-danger/15 text-danger border border-danger/20;
+  }
+
+  /* ── Table Styles ────────────────────────────────────── */
+  .table-row {
+    @apply border-b border-white/5 hover:bg-white/5 transition-colors duration-200;
+  }
+
+  .table-header {
+    @apply text-xs font-semibold text-muted uppercase tracking-wider py-3 px-4;
+  }
+
+  .table-cell {
+    @apply py-3 px-4 text-sm text-white/80;
+  }
+}
+
+/* ── Background Gradient Pattern ─────────────────────────── */
+.bg-mesh {
+  background:
+    radial-gradient(at 20% 20%, rgba(108, 99, 255, 0.08) 0px, transparent 50%),
+    radial-gradient(at 80% 10%, rgba(0, 214, 143, 0.05) 0px, transparent 50%),
+    radial-gradient(at 50% 80%, rgba(255, 61, 113, 0.05) 0px, transparent 50%);
+}
+
+/* ── Gauge Animations ────────────────────────────────────── */
+.gauge-circle {
+  transition: stroke-dashoffset 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ── Pulse Ring Animation ────────────────────────────────── */
+@keyframes pulseRing {
+  0% {
+    transform: scale(1);
+    opacity: 0.5;
+  }
+  100% {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}
+
+.pulse-ring {
+  animation: pulseRing 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+/* ── Loading Skeleton ────────────────────────────────────── */
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.skeleton {
+  background: linear-gradient(90deg,
+    var(--color-surface) 25%,
+    var(--color-surface-light) 50%,
+    var(--color-surface) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s ease-in-out infinite;
+  border-radius: 8px;
+}
+
+/* ── Tooltip ─────────────────────────────────────────────── */
+.tooltip {
+  @apply absolute z-50 px-3 py-1.5 text-xs font-medium text-white bg-surface-light
+  rounded-lg shadow-lg border border-white/10
+  opacity-0 invisible transition-all duration-200;
+}
+
+.tooltip-trigger:hover .tooltip {
+  @apply opacity-100 visible;
+}
+
+/* ── Page Transitions ────────────────────────────────────── */
+.page-enter {
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+.page-enter-active {
+  opacity: 1;
+  transform: translateY(0);
+  transition: all 0.3s ease-out;
+}

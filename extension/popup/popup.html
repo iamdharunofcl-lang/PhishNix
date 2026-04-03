@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PhishNix Protection</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup">
+    <!-- Header -->
+    <div class="popup-header">
+      <div class="logo">
+        <div class="logo-icon">🛡️</div>
+        <div class="logo-text">
+          <span class="brand">Phish<span class="accent">Nix</span></span>
+          <span class="tagline">Anti-Phishing Shield</span>
+        </div>
+      </div>
+      <button id="toggleBtn" class="toggle-btn active" title="Toggle Protection">
+        <span class="toggle-dot"></span>
+      </button>
+    </div>
+
+    <!-- Protection Status -->
+    <div id="statusSection" class="status-section safe">
+      <div class="status-icon" id="statusIcon">✓</div>
+      <div class="status-info">
+        <div class="status-label" id="statusLabel">Protected</div>
+        <div class="status-detail" id="statusDetail">All systems operational</div>
+      </div>
+    </div>
+
+    <!-- Current Page Result -->
+    <div class="section" id="currentPageSection">
+      <div class="section-title">Current Page</div>
+      <div class="current-page">
+        <div class="page-url" id="pageUrl">Loading...</div>
+        <div class="page-score">
+          <span class="score-value" id="pageScore">—</span>
+          <span class="score-label" id="pageStatus">Checking...</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Today's Stats -->
+    <div class="section">
+      <div class="section-title">Today's Activity</div>
+      <div class="stats-grid">
+        <div class="stat-item">
+          <div class="stat-value" id="statScanned">0</div>
+          <div class="stat-label">Scanned</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value stat-blocked" id="statBlocked">0</div>
+          <div class="stat-label">Blocked</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value stat-warnings" id="statWarnings">0</div>
+          <div class="stat-label">Warnings</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Actions -->
+    <div class="section">
+      <div class="actions">
+        <button id="scanBtn" class="action-btn primary">
+          <span class="btn-icon">🔍</span> Scan Current Page
+        </button>
+        <button id="dashboardBtn" class="action-btn secondary">
+          <span class="btn-icon">📊</span> Open Dashboard
+        </button>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="popup-footer">
+      <a href="#" id="settingsLink">⚙️ Settings</a>
+      <span class="version">v1.0.0</span>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
