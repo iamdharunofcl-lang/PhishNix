@@ -36,9 +36,16 @@ function Toggle({ enabled, onChange, label, description, icon: Icon }) {
 export default function ExtensionSettings() {
   const toast = useToast();
   const [settings, setSettings] = useState({
-    protection_level: 'medium', real_time_scanning: true, notifications_enabled: true,
-    auto_block: true, log_scans: true, sound_alerts: false, dark_mode: true,
-    sync_enabled: true, scan_links_on_page: true, show_badges: true,
+    protection_level: 'medium',
+    real_time_scanning: true,
+    notifications_enabled: true,
+    auto_block: true,
+    log_scans: true,
+    sound_alerts: false,
+    dark_mode: true,
+    sync_enabled: true,
+    scan_links_on_page: true,
+    show_badges: true,
   });
   const [synced, setSynced] = useState(false);
 
@@ -47,18 +54,24 @@ export default function ExtensionSettings() {
   const fetchSettings = async () => {
     try {
       const res = await api.get('/settings');
-      setSettings(res.data.settings);
-    } catch {}
+      if (res.data.settings) {
+        setSettings(prev => ({ ...prev, ...res.data.settings }));
+      }
+    } catch { }
   };
 
   const updateSetting = async (key, value) => {
     const updated = { ...settings, [key]: value };
     setSettings(updated);
-    try { await api.put('/settings', { [key]: value }); } catch {}
+    try { await api.put('/settings', { [key]: value }); } catch { }
     toast.success('Setting updated');
   };
 
-  const syncNow = () => { setSynced(true); toast.success('Synced successfully!'); setTimeout(() => setSynced(false), 2000); };
+  const syncNow = () => {
+    setSynced(true);
+    toast.success('Synced successfully!');
+    setTimeout(() => setSynced(false), 2000);
+  };
 
   return (
     <div className="space-y-6">
@@ -79,8 +92,7 @@ export default function ExtensionSettings() {
               { value: 'high', label: 'High', desc: 'Strict mode - increased sensitivity', color: 'text-danger' },
             ].map(level => (
               <button key={level.value} onClick={() => updateSetting('protection_level', level.value)}
-                className={`w-full flex items-center gap-4 p-4 rounded-xl border transition-all ${
-                  settings.protection_level === level.value
+                className={`w-full flex items-center gap-4 p-4 rounded-xl border transition-all ${settings.protection_level === level.value
                     ? 'bg-primary/10 border-primary/30' : 'bg-surface/40 border-white/5 hover:border-white/10'}`}>
                 <div className={`w-3 h-3 rounded-full ${settings.protection_level === level.value ? 'bg-primary' : 'bg-surface-light'}`} />
                 <div className="text-left">
@@ -123,8 +135,7 @@ export default function ExtensionSettings() {
         <GlassCard title="Dashboard Sync" delay={0.3} className="lg:col-span-2">
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
             <div className="flex items-center gap-4">
-              <div className={`w-12 h-12 rounded-xl flex items-center justify-center ${
-                settings.sync_enabled ? 'bg-success/15' : 'bg-surface-light'}`}>
+              <div className={`w-12 h-12 rounded-xl flex items-center justify-center ${settings.sync_enabled ? 'bg-success/15' : 'bg-surface-light'}`}>
                 <RefreshCw size={22} className={settings.sync_enabled ? 'text-success' : 'text-muted'} />
               </div>
               <div>
@@ -139,15 +150,13 @@ export default function ExtensionSettings() {
                 onChange={(v) => updateSetting('sync_enabled', v)} label="" />
               <button onClick={syncNow}
                 className={`btn-secondary text-sm flex items-center gap-2 ${synced ? '!bg-success/15 !text-success !border-success/20' : ''}`}>
-                <RefreshCw size={14} className={synced ? '' : ''} />
+                <RefreshCw size={14} />
                 {synced ? 'Synced!' : 'Sync Now'}
               </button>
             </div>
           </div>
         </GlassCard>
       </div>
-
-
     </div>
   );
 }

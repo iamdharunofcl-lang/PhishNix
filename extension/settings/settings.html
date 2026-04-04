@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>PhishNix - Settings</title>
   <link rel="stylesheet" href="settings.css">
 </head>
+
 <body>
   <div class="settings-page">
     <div class="header">
@@ -20,35 +22,77 @@
           <label>API URL</label>
           <input type="text" id="apiUrl" placeholder="http://localhost:5000" />
         </div>
-        <div class="field">
-          <label>Auth Token</label>
-          <input type="password" id="authToken" placeholder="Your JWT token" />
-        </div>
         <button id="testConnection" class="btn">Test Connection</button>
         <div id="connectionStatus" class="status-msg"></div>
+
+        <!-- Login Section -->
+        <hr style="margin: 16px 0; border-color: #333;" />
+        <h3 style="margin-bottom: 12px; font-size: 14px;">Account</h3>
+
+        <!-- Logged In View -->
+        <div id="loggedInView" style="display:none;">
+          <div id="loggedInUser" class="status-msg" style="color: #00D68F; margin-bottom: 8px;"></div>
+          <button id="logoutBtn" class="btn secondary" style="width: 100%;">Logout</button>
+        </div>
+
+        <!-- Logged Out View -->
+        <div id="loggedOutView">
+          <div class="field">
+            <label>Email</label>
+            <input type="email" id="loginEmail" placeholder="your@email.com" />
+          </div>
+          <div class="field">
+            <label>Password</label>
+            <input type="password" id="loginPassword" placeholder="Your password" />
+          </div>
+          <button id="loginBtn" class="btn primary" style="width: 100%;">Login</button>
+          <div id="loginStatus" class="status-msg" style="margin-top: 8px;"></div>
+        </div>
+
+        <!-- Manual Token (Advanced) -->
+        <div style="margin-top: 12px;">
+          <details>
+            <summary style="cursor: pointer; font-size: 12px; color: #888;">Advanced — Manual Token</summary>
+            <div class="field" style="margin-top: 8px;">
+              <label>Auth Token</label>
+              <input type="password" id="authToken" placeholder="Your JWT token" />
+            </div>
+          </details>
+        </div>
       </div>
 
       <!-- Protection -->
       <div class="card">
         <h2>Protection</h2>
         <div class="toggle-row">
-          <div><strong>Real-Time Scanning</strong><p class="desc">Scan URLs automatically</p></div>
-          <label class="switch"><input type="checkbox" id="realTimeScanning" checked /><span class="slider"></span></label>
+          <div><strong>Real-Time Scanning</strong>
+            <p class="desc">Scan URLs automatically</p>
+          </div>
+          <label class="switch"><input type="checkbox" id="realTimeScanning" checked /><span
+              class="slider"></span></label>
         </div>
         <div class="toggle-row">
-          <div><strong>Auto-Block Phishing</strong><p class="desc">Block detected phishing pages</p></div>
+          <div><strong>Auto-Block Phishing</strong>
+            <p class="desc">Block detected phishing pages</p>
+          </div>
           <label class="switch"><input type="checkbox" id="autoBlock" checked /><span class="slider"></span></label>
         </div>
         <div class="toggle-row">
-          <div><strong>Notifications</strong><p class="desc">Alert on threat detection</p></div>
+          <div><strong>Notifications</strong>
+            <p class="desc">Alert on threat detection</p>
+          </div>
           <label class="switch"><input type="checkbox" id="notifications" checked /><span class="slider"></span></label>
         </div>
         <div class="toggle-row">
-          <div><strong>Scan Page Links</strong><p class="desc">Badge external links</p></div>
+          <div><strong>Scan Page Links</strong>
+            <p class="desc">Badge external links</p>
+          </div>
           <label class="switch"><input type="checkbox" id="scanLinks" checked /><span class="slider"></span></label>
         </div>
         <div class="toggle-row">
-          <div><strong>Show Badges</strong><p class="desc">Safety indicators on links</p></div>
+          <div><strong>Show Badges</strong>
+            <p class="desc">Safety indicators on links</p>
+          </div>
           <label class="switch"><input type="checkbox" id="showBadges" checked /><span class="slider"></span></label>
         </div>
       </div>
@@ -57,9 +101,21 @@
       <div class="card">
         <h2>Protection Level</h2>
         <div class="radio-group">
-          <label class="radio-card"><input type="radio" name="level" value="low" /><div class="radio-info"><strong class="green">Low</strong><p>Score > 80 blocked</p></div></label>
-          <label class="radio-card"><input type="radio" name="level" value="medium" checked /><div class="radio-info"><strong class="yellow">Medium</strong><p>Default sensitivity</p></div></label>
-          <label class="radio-card"><input type="radio" name="level" value="high" /><div class="radio-info"><strong class="red">High</strong><p>Strict filtering</p></div></label>
+          <label class="radio-card"><input type="radio" name="level" value="low" />
+            <div class="radio-info"><strong class="green">Low</strong>
+              <p>Score > 80 blocked</p>
+            </div>
+          </label>
+          <label class="radio-card"><input type="radio" name="level" value="medium" checked />
+            <div class="radio-info"><strong class="yellow">Medium</strong>
+              <p>Default sensitivity</p>
+            </div>
+          </label>
+          <label class="radio-card"><input type="radio" name="level" value="high" />
+            <div class="radio-info"><strong class="red">High</strong>
+              <p>Strict filtering</p>
+            </div>
+          </label>
         </div>
       </div>
     </div>
@@ -72,4 +128,5 @@
 
   <script src="settings.js"></script>
 </body>
+
 </html>

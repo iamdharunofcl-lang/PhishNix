@@ -56,7 +56,7 @@ function PublicRoute({ children }) {
   if (loading) return null;
 
   if (isAuthenticated) {
-    return <Navigate to="/" replace />;
+    return <Navigate to="/dashboard" replace />;
   }
 
   return children;
@@ -78,6 +78,7 @@ export default function App() {
         <ProtectedRoute><Layout /></ProtectedRoute>
       }>
         <Route path="/" element={<Dashboard />} />
+        <Route path="/dashboard" element={<Dashboard />} />
         <Route path="/scanner" element={<UrlScanner />} />
         <Route path="/history" element={<ScanHistory />} />
         <Route path="/analytics" element={<ThreatAnalytics />} />

@@ -23,11 +23,13 @@ document.addEventListener('DOMContentLoaded', async () => {
   const levelRadios = document.querySelectorAll('input[name="level"]');
 
   // ── Load saved settings ───────────────────────────────
-  const stored = await chrome.storage.local.get(['phishnix_config', 'phishnix_token']);
+  const stored = await chrome.storage.local.get([
+    'phishnix_config', 'phishnix_token', 'phishnix_email'
+  ]);
   const config = stored.phishnix_config || {};
 
   apiUrlInput.value = config.apiUrl || 'http://localhost:5000';
-  authTokenInput.value = stored.phishnix_token || '';
+  if (authTokenInput) authTokenInput.value = stored.phishnix_token || '';
   realTimeScanning.checked = config.realTimeScanning !== false;
   autoBlock.checked = config.autoBlock !== false;
   notifications.checked = config.notificationsEnabled !== false;
@@ -84,16 +86,17 @@ document.addEventListener('DOMContentLoaded', async () => {
       showBadges: showBadges.checked,
     };
 
+    const tokenToSave = authTokenInput?.value.trim() || stored.phishnix_token || '';
+
     await chrome.storage.local.set({
       phishnix_config: newConfig,
-      phishnix_token: authTokenInput.value.trim(),
+      phishnix_token: tokenToSave,
     });
 
-    // Notify background to update config
     chrome.runtime.sendMessage({ type: 'UPDATE_CONFIG', config: newConfig });
 
-    if (authTokenInput.value.trim()) {
-      chrome.runtime.sendMessage({ type: 'SET_TOKEN', token: authTokenInput.value.trim() });
+    if (tokenToSave) {
+      chrome.runtime.sendMessage({ type: 'SET_TOKEN', token: tokenToSave });
     }
 
     saveBtn.textContent = '✓ Saved!';
@@ -109,7 +112,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     if (!confirm('Reset all settings to defaults?')) return;
 
     apiUrlInput.value = 'http://localhost:5000';
-    authTokenInput.value = '';
+    if (authTokenInput) authTokenInput.value = '';
     realTimeScanning.checked = true;
     autoBlock.checked = true;
     notifications.checked = true;
@@ -117,4 +120,90 @@ document.addEventListener('DOMContentLoaded', async () => {
     showBadges.checked = true;
     levelRadios.forEach(radio => radio.checked = radio.value === 'medium');
   });
+
+  // ── Login / Logout ────────────────────────────────────
+  const loginBtn = document.getElementById('loginBtn');
+  const logoutBtn = document.getElementById('logoutBtn');
+  const loginEmail = document.getElementById('loginEmail');
+  const loginPassword = document.getElementById('loginPassword');
+  const loginStatus = document.getElementById('loginStatus');
+  const loggedInView = document.getElementById('loggedInView');
+  const loggedOutView = document.getElementById('loggedOutView');
+  const loggedInUser = document.getElementById('loggedInUser');
+
+  // Check if already logged in
+  const savedEmail = stored.phishnix_email || '';
+  if (stored.phishnix_token && savedEmail) {
+    showLoggedIn(savedEmail);
+  }
+
+  loginBtn.addEventListener('click', async () => {
+    const email = loginEmail.value.trim();
+    const password = loginPassword.value.trim();
+    const apiUrl = apiUrlInput.value.trim() || 'http://localhost:5000';
+
+    if (!email || !password) {
+      loginStatus.textContent = '⚠ Please enter email and password';
+      loginStatus.style.color = '#FF3D71';
+      return;
+    }
+
+    loginBtn.textContent = 'Logging in...';
+    loginBtn.disabled = true;
+
+    try {
+      const response = await fetch(`${apiUrl}/api/auth/login`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, password }),
+      });
+
+      const data = await response.json();
+
+      if (response.ok && data.access_token) {
+        await chrome.storage.local.set({
+          phishnix_token: data.access_token,
+          phishnix_refresh_token: data.refresh_token || '',
+          phishnix_email: email,
+        });
+
+        chrome.runtime.sendMessage({
+          type: 'SET_TOKEN',
+          token: data.access_token,
+          refreshToken: data.refresh_token || ''
+        });
+
+        loginStatus.textContent = '';
+        showLoggedIn(email);
+      } else {
+        loginStatus.textContent = `✗ ${data.error || 'Login failed'}`;
+        loginStatus.style.color = '#FF3D71';
+      }
+    } catch (err) {
+      loginStatus.textContent = '✗ Cannot reach server';
+      loginStatus.style.color = '#FF3D71';
+    }
+
+    loginBtn.textContent = 'Login';
+    loginBtn.disabled = false;
+  });
+
+  logoutBtn.addEventListener('click', async () => {
+    await chrome.storage.local.remove([
+      'phishnix_token',
+      'phishnix_refresh_token',
+      'phishnix_email'
+    ]);
+    chrome.runtime.sendMessage({ type: 'SET_TOKEN', token: '', refreshToken: '' });
+    loggedInView.style.display = 'none';
+    loggedOutView.style.display = 'block';
+    loginEmail.value = '';
+    loginPassword.value = '';
+  });
+
+  function showLoggedIn(email) {
+    loggedInUser.textContent = `✓ Logged in as ${email}`;
+    loggedInView.style.display = 'block';
+    loggedOutView.style.display = 'none';
+  }
 });
