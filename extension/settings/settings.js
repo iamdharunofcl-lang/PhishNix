@@ -111,7 +111,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   resetBtn.addEventListener('click', () => {
     if (!confirm('Reset all settings to defaults?')) return;
 
-    apiUrlInput.value = 'http://localhost:5000';
+    apiUrlInput.value = 'https://phishnix-qi4t.onrender.com';
     if (authTokenInput) authTokenInput.value = '';
     realTimeScanning.checked = true;
     autoBlock.checked = true;
