@@ -28,7 +28,11 @@ document.addEventListener('DOMContentLoaded', async () => {
   ]);
   const config = stored.phishnix_config || {};
 
-  apiUrlInput.value = config.apiUrl || 'http://localhost:5000';
+  // Always use live backend as default
+  const defaultApiUrl = 'https://phishnix-qi4t.onrender.com';
+  apiUrlInput.value = config.apiUrl && config.apiUrl !== 'http://localhost:5000'
+    ? config.apiUrl
+    : defaultApiUrl;
   if (authTokenInput) authTokenInput.value = stored.phishnix_token || '';
   realTimeScanning.checked = config.realTimeScanning !== false;
   autoBlock.checked = config.autoBlock !== false;
