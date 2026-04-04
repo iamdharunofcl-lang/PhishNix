@@ -11,6 +11,19 @@ import { Shield, Mail, Lock, User, Eye, EyeOff, Globe, Code } from 'lucide-react
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
 
+const FieldInput = ({ label, icon: Icon, type = 'text', value, onChange, placeholder, error: fieldErr, ...props }) => (
+  <div>
+    <label className="block text-sm font-medium text-muted mb-2">{label}</label>
+    <div className="relative">
+      <Icon size={18} className="absolute left-3 top-1/2 -translate-y-1/2 text-muted" />
+      <input type={type} value={value} onChange={onChange} placeholder={placeholder}
+        className={`input-field pl-10 ${props.className || ''} ${fieldErr ? '!border-danger/50' : ''}`} required {...props} />
+      {props.children}
+    </div>
+    {fieldErr && <p className="text-xs text-danger mt-1">{fieldErr}</p>}
+  </div>
+);
+
 export default function Register() {
   const { register } = useAuth();
   const toast = useToast();
@@ -52,25 +65,12 @@ export default function Register() {
 
     if (result.success) {
       toast.success('Account created successfully!');
-      navigate('/');
+      navigate('/dashboard');
     } else {
       setError(result.error);
       toast.error(result.error || 'Registration failed');
     }
   };
-
-  const FieldInput = ({ label, icon: Icon, type = 'text', value, onChange, placeholder, error: fieldErr, ...props }) => (
-    <div>
-      <label className="block text-sm font-medium text-muted mb-2">{label}</label>
-      <div className="relative">
-        <Icon size={18} className="absolute left-3 top-1/2 -translate-y-1/2 text-muted" />
-        <input type={type} value={value} onChange={onChange} placeholder={placeholder}
-          className={`input-field pl-10 ${props.className || ''} ${fieldErr ? '!border-danger/50' : ''}`} required {...props} />
-        {props.children}
-      </div>
-      {fieldErr && <p className="text-xs text-danger mt-1">{fieldErr}</p>}
-    </div>
-  );
 
   return (
     <div className="min-h-screen bg-background bg-mesh flex items-center justify-center p-4">
@@ -115,15 +115,13 @@ export default function Register() {
                 </button>
               </div>
               {fieldErrors.password && <p className="text-xs text-danger mt-1">{fieldErrors.password}</p>}
-              {/* Password strength indicator */}
               {password && (
                 <div className="flex gap-1 mt-2">
-                  {[1,2,3,4].map(i => (
-                    <div key={i} className={`h-1 flex-1 rounded-full transition-colors ${
-                      password.length >= i * 3 ?
+                  {[1, 2, 3, 4].map(i => (
+                    <div key={i} className={`h-1 flex-1 rounded-full transition-colors ${password.length >= i * 3 ?
                         (password.length >= 12 ? 'bg-success' : password.length >= 8 ? 'bg-warning' : 'bg-danger') :
                         'bg-surface-light'
-                    }`} />
+                      }`} />
                   ))}
                 </div>
               )}
