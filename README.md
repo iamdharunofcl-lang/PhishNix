@@ -290,8 +290,8 @@ npm run dev
 
 | Method | Endpoint | Description | Auth |
 |--------|----------|-------------|------|
-| `POST` | `/api/v1/auth/register` | Create new account | ❌ |
-| `POST` | `/api/v1/auth/login` | Login & get JWT token | ❌ |
+| `POST` | `/api/v1/auth/register` | Create new account | ✅ |
+| `POST` | `/api/v1/auth/login` | Login & get JWT token | ✅ |
 | `POST` | `/api/v1/auth/logout` | Invalidate token | ✅ |
 | `GET` | `/api/v1/auth/profile` | Get user profile | ✅ |
 | `PUT` | `/api/v1/auth/profile` | Update profile | ✅ |
