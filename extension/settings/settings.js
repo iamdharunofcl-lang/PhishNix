@@ -24,7 +24,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   // ── Load saved settings ───────────────────────────────
   const stored = await chrome.storage.local.get([
-    'phishnix_config', 'phishnix_token', 'phishnix_email'
+    'phishnix_config', 'phishnix_token', 'phishnix_refresh_token', 'phishnix_email'
   ]);
   const config = stored.phishnix_config || {};
 
@@ -79,7 +79,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     });
 
     const newConfig = {
-      apiUrl: apiUrlInput.value.trim() || 'http://localhost:5000',
+      apiUrl: apiUrlInput.value.trim() || defaultApiUrl,
       enabled: true,
       protectionLevel: selectedLevel,
       realTimeScanning: realTimeScanning.checked,
@@ -95,12 +95,18 @@ document.addEventListener('DOMContentLoaded', async () => {
     await chrome.storage.local.set({
       phishnix_config: newConfig,
       phishnix_token: tokenToSave,
+      phishnix_email: stored.phishnix_email || '',
+      phishnix_refresh_token: stored.phishnix_refresh_token || '',
     });
 
     chrome.runtime.sendMessage({ type: 'UPDATE_CONFIG', config: newConfig });
 
     if (tokenToSave) {
-      chrome.runtime.sendMessage({ type: 'SET_TOKEN', token: tokenToSave });
+      chrome.runtime.sendMessage({
+        type: 'SET_TOKEN',
+        token: tokenToSave,
+        refreshToken: stored.phishnix_refresh_token || ''
+      });
     }
 
     saveBtn.textContent = '✓ Saved!';
@@ -115,7 +121,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   resetBtn.addEventListener('click', () => {
     if (!confirm('Reset all settings to defaults?')) return;
 
-    apiUrlInput.value = 'https://phishnix-qi4t.onrender.com';
+    apiUrlInput.value = defaultApiUrl;
     if (authTokenInput) authTokenInput.value = '';
     realTimeScanning.checked = true;
     autoBlock.checked = true;
@@ -137,14 +143,15 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   // Check if already logged in
   const savedEmail = stored.phishnix_email || '';
-  if (stored.phishnix_token && savedEmail) {
+  const savedToken = stored.phishnix_token || '';
+  if (savedToken && savedEmail) {
     showLoggedIn(savedEmail);
   }
 
   loginBtn.addEventListener('click', async () => {
     const email = loginEmail.value.trim();
     const password = loginPassword.value.trim();
-    const apiUrl = apiUrlInput.value.trim() || 'http://localhost:5000';
+    const apiUrl = apiUrlInput.value.trim() || defaultApiUrl;
 
     if (!email || !password) {
       loginStatus.textContent = '⚠ Please enter email and password';
